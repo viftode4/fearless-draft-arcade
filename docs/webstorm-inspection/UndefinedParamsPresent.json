@@ -1,0 +1,44 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/.github/workflows/pages.yml",
+      "line": 10,
+      "offset": 16,
+      "length": 16,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Undefined parameters",
+        "id": "UndefinedParamsPresent",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/.github/workflows/pages.yml"
+      },
+      "highlighted_element": "node-version: 22",
+      "language": "yaml",
+      "description": "Undefined parameter: \"node-version\""
+    },
+    {
+      "file": "file://$PROJECT_DIR$/.github/workflows/pages.yml",
+      "line": 13,
+      "offset": 16,
+      "length": 7,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Undefined parameters",
+        "id": "UndefinedParamsPresent",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/.github/workflows/pages.yml"
+      },
+      "highlighted_element": "path: .",
+      "language": "yaml",
+      "description": "Undefined parameter: \"path\""
+    }
+  ]
+}

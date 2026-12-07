@@ -13,7 +13,7 @@ const saveBoard = (e) => { const b = board(); b.push(e); b.sort((x, y) => y.scor
 // ---- audio (WebAudio, no assets)
 let ac = null;
 function beep(f, d = 0.08, type = 'square', v = 0.05) {
-  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  try { ac = ac || new (window.AudioContext || window["webkitAudioContext"])();
     const o = ac.createOscillator(), a = ac.createGain(); o.type = type; o.frequency.value = f;
     a.gain.value = v; a.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + d);
     o.connect(a); a.connect(ac.destination); o.start(); o.stop(ac.currentTime + d); } catch {}
@@ -48,7 +48,7 @@ function bg(t) {
   for (let x = (t / 40) % 60; x < W; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke(); }
   for (let y = 0; y < H; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); }
 }
-function card(i, o, x, y, w, h, locked) {
+function card(i, o, x, y, w, h) {
   g.save(); g.translate(x, y);
   g.fillStyle = '#0c1424'; g.strokeStyle = TYPES[o.type].color; g.lineWidth = 3;
   g.beginPath(); g.roundRect(0, 0, w, h, 14); g.fill(); g.stroke();

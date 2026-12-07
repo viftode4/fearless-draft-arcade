@@ -1,0 +1,84 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 22,
+      "offset": 48,
+      "length": 4,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "lock",
+      "language": "JavaScript",
+      "description": "Unused property lock"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 143,
+      "offset": 57,
+      "length": 3,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "run",
+      "language": "JavaScript",
+      "description": "Unused property run"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 143,
+      "offset": 80,
+      "length": 8,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "startRun",
+      "language": "ECMAScript 6",
+      "description": "Unused property startRun"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 143,
+      "offset": 90,
+      "length": 6,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused global symbol",
+        "id": "JSUnusedGlobalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "WARNING_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "choose",
+      "language": "ECMAScript 6",
+      "description": "Unused property choose"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/tools/balance-sim.mjs",
+      "line": 2,
+      "offset": 56,
+      "length": 1,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused local symbol",
+        "id": "JSUnusedLocalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/tools/balance-sim.mjs"
+      },
+      "highlighted_element": "t",
+      "language": "JavaScript",
+      "description": "Unused local variable t"
+    },
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 51,
+      "offset": 32,
+      "length": 6,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unused local symbol",
+        "id": "JSUnusedLocalSymbols",
+        "severity": "WARNING",
+        "attribute_key": "NOT_USED_ELEMENT_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "locked",
+      "language": "JavaScript",
+      "description": "Unused parameter locked"
+    }
+  ]
+}

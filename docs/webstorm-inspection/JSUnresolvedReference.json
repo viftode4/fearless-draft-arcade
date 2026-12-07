@@ -1,0 +1,24 @@
+{
+  "problems": [
+    {
+      "file": "file://$PROJECT_DIR$/src/main.js",
+      "line": 16,
+      "offset": 54,
+      "length": 18,
+      "module": "fearless",
+      "problem_class": {
+        "name": "Unresolved reference",
+        "id": "JSUnresolvedReference",
+        "severity": "WARNING",
+        "attribute_key": "INFO_ATTRIBUTES"
+      },
+      "entry_point": {
+        "TYPE": "file",
+        "FQNAME": "file://$PROJECT_DIR$/src/main.js"
+      },
+      "highlighted_element": "webkitAudioContext",
+      "language": "JavaScript",
+      "description": "Unresolved variable webkitAudioContext"
+    }
+  ]
+}
