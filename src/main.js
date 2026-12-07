@@ -118,6 +118,7 @@ function frame(now) {
     // threat
     text('ENEMY THREAT' + (run.threats.length > 1 ? 'S' : ''), W / 2, 110, 22, '#7d93b5');
     run.threats.forEach((t, i) => { const x = W / 2 + (i - (run.threats.length - 1) / 2) * 200; glyph(x, 230, 70, t); text(TYPES[t].name, x, 330, 26, TYPES[t].color); });
+    if (run.round < 3) { const good = TYPES.filter((_, k) => run.threats.every(t => rel(k, t) > 0)).map(x => x.name); const ok = TYPES.filter((_, k) => run.threats.reduce((n, t) => n + rel(k, t), 0) > 0).map(x => x.name); text('HINT: arrows point at what a type beats. Pick ' + (good.length ? good : ok).join(' or '), W / 2, 372, 20, '#3ddc97'); }
     // round timer bar
     g.fillStyle = '#12203a'; g.fillRect(60, 400, W - 120, 14); g.fillStyle = tLeft / tMax < .3 ? '#ff4d6d' : '#00aeef'; g.fillRect(60, 400, (W - 120) * Math.max(0, tLeft / tMax), 14);
     run.hand.forEach((o, i) => { const [x, y, w, h] = cardRect(i); card(i, o, x, y, w, h); });
