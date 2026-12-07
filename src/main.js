@@ -35,7 +35,11 @@ function text(s, x, y, size, color = '#e8f1ff', align = 'center', weight = 700) 
 function wheel(cx, cy, r) { // the counter cycle: arrow from A to what A beats
   const pts = TYPES.map((t, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; return [cx + Math.cos(a) * r, cy + Math.sin(a) * r]; });
   g.lineWidth = 2; g.strokeStyle = 'rgba(160,190,230,.35)';
-  for (let i = 0; i < 5; i++) for (const k of [1, 2]) { const j = (i + k) % 5; g.beginPath(); g.moveTo(...pts[i]); g.lineTo(...pts[j]); g.stroke(); }
+  for (let i = 0; i < 5; i++) for (const k of [1, 2]) { const j = (i + k) % 5; // arrow i -> j means i beats j
+    const [x1, y1] = pts[i], [x2, y2] = pts[j], a = Math.atan2(y2 - y1, x2 - x1), m = 0.62;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+    const hx = x1 + (x2 - x1) * m, hy = y1 + (y2 - y1) * m; g.fillStyle = 'rgba(160,190,230,.7)';
+    g.beginPath(); g.moveTo(hx + Math.cos(a) * 7, hy + Math.sin(a) * 7); g.lineTo(hx + Math.cos(a + 2.5) * 7, hy + Math.sin(a + 2.5) * 7); g.lineTo(hx + Math.cos(a - 2.5) * 7, hy + Math.sin(a - 2.5) * 7); g.fill(); }
   pts.forEach((p, i) => glyph(p[0], p[1], 14, i));
 }
 function bg(t) {
