@@ -25,7 +25,7 @@ export function rng(seed) {
 }
 
 export const LOCK_ROUNDS = 6; // Fearless rule: a picked operative is locked for 6 rounds
-export const START_TIME = 75;
+export const START_TIME = 45;
 
 export function newRun(seed = Date.now()) {
   return { rand: rng(seed), round: 0, score: 0, combo: 0, best: 0, clock: START_TIME,
@@ -67,10 +67,11 @@ export function pick(run, pickIndex, timeLeftFrac = 0.5) {
   if (net > 0) {
     run.combo += 1;
     pts = Math.round((100 * net + 60 * timeLeftFrac) * Math.min(1 + 0.25 * (run.combo - 1), 3));
-    run.clock += net >= threats.length ? 1.5 : 0.5;
+    run.clock += net >= threats.length ? 0.35 : 0.1;
     if (net >= threats.length) run.perfect += 1;
   } else if (net === 0) { pts = 10; }
-  else { run.combo = 0; pts = -40; run.clock -= 2; }
+  else { run.combo = 0; pts = -40; run.clock -= 3; }
+  run.clock -= 0.012 * run.round; // tempo tax: the run always ends, even for a perfect player
   run.score = Math.max(0, run.score + pts);
   run.best = Math.max(run.best, run.combo);
   run.log.push({ round: run.round, pick: o && o.id, net, pts });
@@ -79,9 +80,9 @@ export function pick(run, pickIndex, timeLeftFrac = 0.5) {
 }
 
 export function grade(score) {
-  if (score >= 6000) return 'CHAMPION';
-  if (score >= 3500) return 'ANALYST';
-  if (score >= 1800) return 'COACH';
-  if (score >= 700) return 'SCOUT';
+  if (score >= 22000) return 'CHAMPION';
+  if (score >= 12000) return 'ANALYST';
+  if (score >= 5000) return 'COACH';
+  if (score >= 1500) return 'SCOUT';
   return 'ROOKIE';
 }

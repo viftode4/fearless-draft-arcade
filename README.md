@@ -11,3 +11,6 @@ All names, shapes and sound are original and generated in code; no Riot assets.
 Run: `python3 -m http.server` then open `index.html`. Tests: `npm test` (the rules in `src/logic.js` are pure and tested).
 
 MIT licensed. Made by SLIME.
+
+## Balance
+`node tools/balance-sim.mjs` plays 200 seeded runs per player type (random clicker; perfect-pick bots at 2.0s, 1.2s, 0.7s reaction). A tempo tax makes every run end; grade thresholds sit between those bots (random ≈ SCOUT, 1.2s bot ≈ CHAMPION). Found with the sim: the first version let a perfect player never lose and graded random clicks CHAMPION.
