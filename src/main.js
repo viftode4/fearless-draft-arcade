@@ -2,7 +2,8 @@ import { TYPES, OPERATIVES, rel, newRun, deal, pick, roundTime, grade } from './
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const W = 1280, H = 720;
 const q = new URLSearchParams(location.search);
-const KIOSK = q.has('kiosk');
+const KIOSK = q.has('kiosk'), AUTO = q.has('auto'); // ?auto = self-playing attract/demo bot (for recording)
+let botAt = 0, parts = [];
 const daySeed = () => { const d = new Date(); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
 const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 let state = 'attract', run = null, tLeft = 0, tMax = 1, name = '', flash = null, popups = [], shake = 0, idleAt = 0, daily = false;
@@ -70,6 +71,7 @@ function choose(i) {
   const r = pick(run, i, frac);
   const [x, y, w] = i >= 0 ? cardRect(i) : [W / 2 - 100, 300, 0];
   popups.push({ t: 0, x: x + w / 2, y: y - 10, s: (r.pts >= 0 ? '+' : '') + r.pts, c: r.net > 0 ? '#3ddc97' : r.net === 0 ? '#9fb3d1' : '#ff4d6d' });
+  if (r.net > 0) for (let k = 0; k < 14; k++) { const a = Math.random() * 6.283, v = 120 + Math.random() * 220; parts.push({ x: x + w / 2, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, t: 0 }); }
   if (r.net > 0) sfx.good(run.combo); else sfx.bad(); if (r.net < 0) shake = 12;
   flash = { t: 0, net: r.net };
   if (run.clock <= 0) return end(); next();
@@ -133,6 +135,14 @@ function frame(now) {
     else { board().slice(0, 8).forEach((e, i) => text(`${String(i + 1).padStart(2)}. ${e.name}  ${String(e.score).padStart(5)}`, W / 2 - 140, 400 + i * 34, 26, e.t && run.saved && e.score === run.score && e.name === (name || '???') ? '#ffd23f' : '#c6d6ee', 'left')); text('ENTER / TAP to play again', W / 2, 690, 20, '#9fb3d1'); }
     if (KIOSK && performance.now() - idleAt > 12000) { state = 'attract'; name = ''; }
   }
+  if (AUTO) {
+    if (state === 'attract' && now - botAt > 1500) startRun();
+    else if (state === 'over' && now - idleAt > 4000) { state = 'attract'; name = ''; botAt = now; }
+    else if (state === 'play' && now - botAt > 700 + Math.random() * 500) { botAt = now;
+      let bi = 0, bs = -9; run.hand.forEach((o, i) => { if (run.locked[o.id] > run.round) return; const sc = run.threats.reduce((n, t) => n + rel(o.type, t), 0); if (sc > bs) { bs = sc; bi = i; } }); choose(bi); }
+  }
+  for (const p of parts) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 500 * dt; g.fillStyle = `rgba(255,210,63,${Math.max(0, 1 - p.t / .6)})`; g.fillRect(p.x, p.y, 6, 6); }
+  parts = parts.filter(p => p.t < .6);
   for (const p of popups) { p.t += dt; p.y -= 40 * dt; text(p.s, p.x, p.y, 36, p.c); }
   popups = popups.filter(p => p.t < .8);
   if (shake > .5) g.restore();
