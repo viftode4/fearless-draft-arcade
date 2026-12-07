@@ -1,0 +1,26 @@
+# Devpost submission draft (Category 3: Event Mini Game)
+
+**Name:** FEARLESS: the 75-second draft arcade
+**Tagline:** Counter-pick the threat before the bar runs out. Never reuse a pick.
+**Repo:** https://github.com/viftode4/fearless-draft-arcade (MIT)
+**Play:** https://viftode4.github.io/fearless-draft-arcade/ (`?kiosk` booth mode, `?seed=daily` shared daily run)
+**Video (<=3 min):** TODO, YouTube URL
+
+## What it is
+A booth game a stranger learns in five seconds and replays to beat the score on screen. Each round a threat of one of five classes appears. You pick the counter from five operatives. Counters form a five-way cycle. The Fearless rule from pro League draft applies: a pick is locked for 6 rounds. From round 10 two threats arrive at once. Perfect picks add time, wrong picks cost time and break the combo. All art, names and sound are original and generated in code (no Riot assets).
+
+## Why it fits a Cloud9 booth
+Short run, readable from a distance, any-key start and auto-reset in kiosk mode, no initials to type, and a daily seed so everyone chases the same run.
+
+## JetBrains tools and what each did
+- **WebStorm 2026.3 headless inspections** over the whole project; the committed profile in `.idea/` re-runs in any JetBrains IDE. Raw reports: `docs/webstorm-inspection/`. They found an unresolved `webkitAudioContext`, an unused parameter and local, and two undefined GitHub Actions parameters; two were fixed in code.
+- Rider: recommended for this category; the game is plain JS/canvas, so WebStorm was the fit. (Add Rider/Junie use here only if it really happens.)
+
+## Methodology
+Pure rules in `src/logic.js` with node tests (`npm test`). `tools/balance-sim.mjs` plays 200 seeded runs for each of four player types. It showed the first version never ended for a perfect player and graded random clicks CHAMPION, so a tempo tax and new grade thresholds were added.
+
+## Built with
+JavaScript, HTML canvas, WebAudio, GitHub Pages, WebStorm.
+
+## Still to do before submitting
+YouTube demo; Devpost join (Vlad's click, VLAD-CLICK.md item 14); tutorial round, juice, abilities.
