@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c15">
+  <title>FEARLESS — Draft Puzzle</title>
+  <link rel="stylesheet" href="src/draft-puzzle.css">
+</head>
+<body>
+  <main>
+    <a class="back" href="index.html">← FEARLESS arcade</a>
+    <header>
+      <h1>Draft puzzle</h1>
+      <p>Score 1,850 in six rounds. Each operative can play once. See the whole threat schedule before you pick.</p>
+    </header>
+    <section aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Threat schedule</h2>
+      <ol class="schedule" id="schedule"></ol>
+      <p class="rules">Each class beats the next two in this cycle. Against two threats, add the matchups together.</p>
+      <p class="cycle" id="cycle"></p>
+    </section>
+    <section aria-labelledby="roster-heading">
+      <div class="roster-header">
+        <h2 id="roster-heading">Your roster</h2>
+        <p id="status" role="status"></p>
+      </div>
+      <div class="roster" id="roster"></div>
+      <div class="controls">
+        <button type="button" id="undo">Undo last pick</button>
+        <button type="button" id="restart">Start over</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="src/draft-ui.js"></script>
+</body>
+</html>

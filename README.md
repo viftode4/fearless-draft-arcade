@@ -10,6 +10,12 @@ All names, shapes and sound are original and generated in code; no Riot assets.
 
 Run: `python3 -m http.server` then open `index.html`. Tests: `npm test` (the rules in `src/logic.js` are pure and tested).
 
+## Draft puzzle
+
+Open `draft.html` for a six-round challenge with an untimed, visible threat schedule. Each operative can play once. The challenge uses the arcade's combo and matchup scoring with the time bonus fixed at its maximum. The goal is 1,850 points.
+
+Run `node tools/verify-draft-puzzle.mjs` to enumerate all 720 possible drafts and see the best reachable score for each opening.
+
 MIT licensed. Made by SLIME.
 
 ## Balance

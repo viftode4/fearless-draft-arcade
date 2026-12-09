@@ -3,6 +3,7 @@ const cv = document.getElementById('c'), g = cv.getContext('2d');
 const W = 1280, H = 720;
 const q = new URLSearchParams(location.search);
 const KIOSK = q.has('kiosk'), AUTO = q.has('auto'); // ?auto = self-playing attract/demo bot (for recording)
+const draftLink = document.getElementById('draft-link');
 let botAt = 0, parts = [];
 const daySeed = () => { const d = new Date(); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
 const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
@@ -99,6 +100,7 @@ cv.addEventListener('pointerdown', (e) => {
 
 let last = performance.now();
 function frame(now) {
+  draftLink.hidden = state !== 'attract' || KIOSK || AUTO;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   bg(now);
   if (shake > 0) { g.save(); g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; }
