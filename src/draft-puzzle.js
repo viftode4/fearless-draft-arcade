@@ -21,3 +21,25 @@ export function replayDraft(picks) {
   }
   return run;
 }
+
+// Cache the best attainable score below each ordered prefix of the 720 drafts.
+const ceilings = new Map();
+export function bestFinish(picks) {
+  const key = picks.join(',');
+  if (!ceilings.has(key)) {
+    const next = ROSTER.filter(id => !picks.includes(id));
+    const score = next.length
+      ? Math.max(...next.map(id => bestFinish([...picks, id])))
+      : replayDraft(picks).score;
+    ceilings.set(key, score);
+  }
+  return ceilings.get(key);
+}
+
+export function turningPoint(picks) {
+  for (let i = 0; i < picks.length; i++) {
+    const ceiling = bestFinish(picks.slice(0, i + 1));
+    if (ceiling < TARGET) return { index: i, ceiling };
+  }
+  return null;
+}

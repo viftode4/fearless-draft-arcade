@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { OPERATIVES } from '../src/logic.js';
-import { ROSTER, THREATS, TARGET, matchup, replayDraft } from '../src/draft-puzzle.js';
+import { ROSTER, THREATS, TARGET, matchup, replayDraft, turningPoint } from '../src/draft-puzzle.js';
 
 function* permutations(ids, picks = []) {
   if (ids.length === 0) yield picks;
@@ -16,6 +16,22 @@ for (const draft of permutations(ROSTER)) {
   result.lines++;
   if (score > result.best) Object.assign(result, { best: score, draft });
 }
+
+// Independent reference: the first mismatch with every perfect line.
+const drafts = [...permutations(ROSTER)].map(ids => ({ ids, score: replayDraft(ids).score }));
+const perfect = drafts.filter(d => d.score === TARGET);
+for (const { ids } of drafts) {
+  const miss = turningPoint(ids);
+  let candidates = drafts;
+  for (let i = 0; i < ids.length; i++) {
+    candidates = candidates.filter(d => d.ids[i] === ids[i]);
+    if (candidates.some(d => perfect.includes(d))) continue;
+    assert.deepEqual(miss, { index: i, ceiling: Math.max(...candidates.map(d => d.score)) });
+    break;
+  }
+  if (replayDraft(ids).score === TARGET) assert.equal(miss, null);
+}
+console.log(perfect.length, 'perfect drafts. Verified retry points for all', drafts.length);
 
 const name = id => OPERATIVES[id].name;
 const rows = ROSTER.map(id => ({

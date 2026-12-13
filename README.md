@@ -1,8 +1,8 @@
-# FEARLESS: the 75-second draft arcade
+# FEARLESS: Draft Arcade
 
-A booth game for Cloud9 events. A stranger learns it in five seconds and replays it to beat the score on the screen.
+A booth game for Cloud9 events. Start with 45 seconds. Chain counters to climb the local leaderboard.
 
-Each round an enemy threat appears (one of five classes). Pick the counter from five operatives in your hand before the bar runs out. Counters form a five-way cycle (the wheel top right). The **Fearless rule**, taken from pro League draft: an operative you pick is locked for the next 6 rounds, so you cannot spam the same answer. From round 10 two threats arrive at once. Perfect picks add time, wrong picks cost time and break the combo.
+Each round an enemy threat appears (one of five classes). Pick the counter from five operatives in your hand before the bar runs out. Counters form a five-way cycle (the wheel top right). The **Fearless rule**, taken from pro League draft: an operative you pick is locked for the next 6 rounds, so you cannot spam the same answer. From round 11 two threats arrive at once. Perfect picks add time, wrong picks cost time and break the combo.
 
 Play: keys `1`-`5` or tap. `?kiosk` = booth mode (any key starts, auto-resets, no initials). `?auto` = self-playing demo bot (for recording). `?seed=daily` = same run for everyone that day.
 
@@ -12,7 +12,7 @@ Run: `python3 -m http.server` then open `index.html`. Tests: `npm test` (the rul
 
 ## Draft puzzle
 
-Open `draft.html` for a six-round challenge with an untimed, visible threat schedule. Each operative can play once. The challenge uses the arcade's combo and matchup scoring with the time bonus fixed at its maximum. The goal is 1,850 points.
+Open `draft.html` for a six-round challenge with an untimed, visible threat schedule. Each operative can play once. The challenge uses the arcade's combo and matchup scoring with the time bonus fixed at its maximum. The goal is 1,850 points. After a miss, retry the first round that made the target unreachable. Earlier picks stay locked.
 
 Run `node tools/verify-draft-puzzle.mjs` to enumerate all 720 possible drafts and see the best reachable score for each opening.
 

@@ -37,3 +37,21 @@ button:not(:disabled):hover { background: #203450; }
 @media (max-width: 720px) {
   .schedule, .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+[hidden] { display: none; }
+summary { color: #87ddff; cursor: pointer; margin-top: .75rem; }
+#review { padding: 1rem; border-radius: .6rem; background: #102941; }
+#review strong { color: #87ddff; font-size: 1.15rem; }
+#retry { background: #87ddff; color: #070c15; border: 0; border-radius: .4rem; font-weight: bold; padding: .7rem 1rem; }
+.schedule .miss { border-color: #ffd23f; background: #302719; }
+@media (max-width: 720px), (max-height: 800px) {
+  main { padding: .75rem 0; }
+  header { padding-bottom: .35rem; margin-bottom: .7rem; }
+  h1 { font-size: 2rem; margin: .5rem 0; }
+  p { font-size: .92rem; line-height: 1.35; }
+  .roster-header { margin-top: .5rem; gap: .3rem; }
+  .roster-header h2 { margin: 0; }
+  .schedule li, .roster button { padding: .4rem; }
+  .schedule li { min-height: 5.9rem; }
+  .schedule span, .roster span { font-size: .75rem; }
+  .controls { margin-top: .6rem; }
+}

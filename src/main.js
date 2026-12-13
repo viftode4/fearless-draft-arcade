@@ -105,7 +105,7 @@ function frame(now) {
   bg(now);
   if (shake > 0) { g.save(); g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; }
   if (state === 'attract') {
-    text('FEARLESS', W / 2, 150, 120, '#00aeef'); text('THE 75-SECOND DRAFT ARCADE', W / 2, 235, 28, '#9fb3d1');
+    text('FEARLESS', W / 2, 150, 120, '#00aeef'); text('DRAFT ARCADE · START WITH 45s', W / 2, 235, 28, '#9fb3d1');
     wheel(W / 2, 400, 90);
     text('Read the threat. Pick the counter. Fearless rule: a pick is locked for 6 rounds.', W / 2, 540, 22);
     if (Math.floor(now / 500) % 2) text(KIOSK ? 'PRESS ANY KEY / TAP TO PLAY' : 'PRESS SPACE / TAP TO PLAY', W / 2, 620, 34, '#ffd23f');

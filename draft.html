@@ -12,19 +12,24 @@
     <a class="back" href="index.html">← FEARLESS arcade</a>
     <header>
       <h1>Draft puzzle</h1>
-      <p>Score 1,850 in six rounds. Each operative can play once. See the whole threat schedule before you pick.</p>
+      <p>Score 1,850 in six rounds. Each operative can play once. Each win adds 25% of base value to the next win. A loss resets the streak. Your score can’t go below zero.</p>
     </header>
     <section aria-labelledby="schedule-heading">
       <h2 id="schedule-heading">Threat schedule</h2>
       <ol class="schedule" id="schedule"></ol>
-      <p class="rules">Each class beats the next two in this cycle. Against two threats, add the matchups together.</p>
-      <p class="cycle" id="cycle"></p>
+      <details><summary>How matchups work</summary><p class="rules">Each class beats the next two in this cycle. Against two threats, add the matchups together.</p>
+      <p class="cycle" id="cycle"></p></details>
     </section>
     <section aria-labelledby="roster-heading">
       <div class="roster-header">
         <h2 id="roster-heading">Your roster</h2>
         <p id="status" role="status"></p>
       </div>
+      <aside id="review" aria-live="polite" hidden>
+        <strong id="headline"></strong>
+        <p id="reason"></p>
+        <button id="retry" type="button"></button>
+      </aside>
       <div class="roster" id="roster"></div>
       <div class="controls">
         <button type="button" id="undo">Undo last pick</button>
