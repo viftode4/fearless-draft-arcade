@@ -1,5 +1,7 @@
 # FEARLESS: Draft Arcade
 
+[Watch the booth demo](https://viftode4.github.io/fearless-draft-arcade/demo.html) · [Play the puzzle](https://viftode4.github.io/fearless-draft-arcade/draft.html)
+
 A booth game for Cloud9 events. Start with 45 seconds. Chain counters to climb the local leaderboard.
 
 Each round an enemy threat appears (one of five classes). Pick the counter from five operatives in your hand before the bar runs out. Counters form a five-way cycle (the wheel top right). The **Fearless rule**, taken from pro League draft: an operative you pick is locked for the next 6 rounds, so you cannot spam the same answer. From round 11 two threats arrive at once. Perfect picks add time, wrong picks cost time and break the combo.

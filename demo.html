@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEARLESS • Watch the booth demo</title>
+<link rel="stylesheet" href="src/draft-puzzle.css">
+<style>
+  video { width: 100%; aspect-ratio: 16/9; display: block; background: black }
+  nav { display:flex; flex-wrap:wrap; gap: .75rem 1.5rem; margin: 1.25rem 0 }
+  summary { padding: .5rem 0 }
+</style>
+<main>
+  <a href="index.html">← FEARLESS arcade</a>
+  <h1>Would you take a loss?</h1>
+  <p>One booth screen. A whole line of fans. Play the six-pick puzzle on your phone while someone else races the clock.</p>
+  <nav aria-label="Play">
+    <a href="draft.html">Try the puzzle first</a>
+    <a href="index.html?kiosk">Launch kiosk</a>
+    <a href="queue.html">Print the queue sign</a>
+  </nav>
+  <video controls playsinline preload="metadata" poster="docs/kiosk.jpg" src="docs/fearless.mp4" aria-label="FEARLESS puzzle solution and arcade demo">
+    <a href="docs/fearless.mp4">Download the demo</a>
+  </video>
+  <p>1 min 56 sec · Silent with on-screen text · <a href="docs/fearless.mp4" download>Download MP4</a></p>
+  <details>
+    <summary>Read the walkthrough (spoilers)</summary>
+    <p><strong>0:00 · The puzzle.</strong> Score 1,850 in six picks. Sliver wins the first round, but the best finish from there is 1,685. The game highlights the pick that cost you the target.</p>
+    <p><strong>0:18 · The rewind.</strong> Retry round one with Sentry. A loss at zero costs nothing. Sliver, Murmur, Tracer, Keystone and Veil win the next five rounds. Veil earns 520 on the final double threat. Only two of 720 drafts hit 1,850.</p>
+    <p><strong>0:38 · The arcade.</strong> Scan the idle screen to play on your phone, or start a timed run on the kiosk. Pick a counter before the bar runs out. Each pick locks for the next six rounds. The automated demo scores 36,666 in 61 rounds.</p>
+    <p><strong>1:47 · WebStorm.</strong> Project inspections flagged a browser audio fallback, unused code and two workflow parameters. <a href="https://github.com/viftode4/fearless-draft-arcade/tree/main/docs/webstorm-inspection">See the reports</a>.</p>
+  </details>
+</main>
+</html>
