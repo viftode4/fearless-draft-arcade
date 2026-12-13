@@ -33,3 +33,11 @@ MIT licensed. Made by SLIME.
 Open [the arcade in kiosk mode](https://viftode4.github.io/fearless-draft-arcade/?kiosk) on the main screen. The idle screen shows a code for the untimed puzzle. Print [the queue sign](https://viftode4.github.io/fearless-draft-arcade/queue.html) or leave it on a second screen so the next group can scan while a run is underway. The code opens the public puzzle even when the kiosk runs locally.
 
 [WebStorm inspection case study and kiosk tests](docs/WEBSTORM.md)
+
+## Two-screen competition
+
+1. On one computer, open the [daily kiosk](https://viftode4.github.io/fearless-draft-arcade/?kiosk&seed=daily) and [live scores](https://viftode4.github.io/fearless-draft-arcade/board.html) in two windows of the same browser profile. Move the scores window to the second screen. Keep one game window active.
+2. Finish a run. Match the number on the result screen to the latest score on the second screen. The board keeps the best 50 runs and shows the top five. Earlier runs win ties. Autoplay cannot enter. The board resets at midnight UTC.
+3. For an offline booth, download the repository first and run `python3 -m http.server 8000 --bind 127.0.0.1` from its root. Open `/?kiosk&seed=daily` and `/board.html` on that local server. Enable local storage so both windows see the scores. If storage is blocked, the game keeps scores in memory for that window only. The optional phone puzzle QR links to the public site and needs connectivity on the phone.
+
+![Second monitor after eight simulated offline kiosk runs](docs/leaderboard.png)

@@ -1,3 +1,4 @@
+import { EVENT_KEY, readEvent, recordRun } from '../src/event-board.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -84,5 +85,19 @@ test('100 consecutive players reset, keep only 50 scores and start with fresh cl
     step();
     handlers.keydown({key: 'Enter'});
   }
-  assert.equal(JSON.parse(storage.get('fearless.board.v1')).length, 50);
+  assert.equal(JSON.parse(storage.get(EVENT_KEY)).top.length, 50);
+});
+
+test('daily scores persist, ties stay in order and a new UTC day starts fresh', () => {
+  storage.clear();
+  let board = readEvent(100);
+  for (let i = 0; i < 51; i++) board = recordRun(board, 500, 3, 100);
+  const saved = readEvent(100);
+  assert.equal(saved.latest.name, '#051');
+  assert.equal(saved.top[0].name, '#001');
+  assert.equal(saved.top.at(-1).name, '#050');
+  assert.equal(readEvent(101).top.length, 0);
+  const next = recordRun(saved, 20, 1, 101);
+  assert.equal(next.latest.name, '#001');
+  assert.deepEqual(next.top, [next.latest]);
 });

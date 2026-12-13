@@ -1,3 +1,4 @@
+import { eventDay, readEvent, recordRun } from './event-board.js';
 import { TYPES, OPERATIVES, rel, newRun, deal, pick, roundTime, grade } from './logic.js';
 const cv = document.getElementById('c'), g = cv.getContext('2d');
 const W = 1280, H = 720;
@@ -22,7 +23,12 @@ let state = 'attract', run = null, tLeft = 0, tMax = 1, name = '', flash = null,
 const BOARD_KEY = 'fearless.board.v1';
 // Keep the leaderboard usable in kiosks with storage disabled or full.
 let scores;
+let kioskBoard = KIOSK ? readEvent() : null;
 function board() {
+  if (KIOSK) {
+    if (kioskBoard.day !== eventDay()) kioskBoard = readEvent();
+    return kioskBoard.top;
+  }
   if (!scores) {
     try {
       const stored = JSON.parse(localStorage.getItem(BOARD_KEY));
@@ -106,7 +112,11 @@ function choose(i) {
 }
 function end() {
   state = 'over'; run.over = true; sfx.end(); idleAt = performance.now();
-  if (KIOSK) { name = name || 'C9'; saveBoard({ name, score: run.score, best: run.best, daily, t: Date.now() }); }
+  if (KIOSK && !AUTO) {
+    kioskBoard = recordRun(kioskBoard, run.score, run.best);
+    name = kioskBoard.latest.name;
+    run.saved = true;
+  }
 }
 addEventListener('keydown', (e) => {
   if (e.repeat) return;
@@ -164,11 +174,11 @@ function frame(now) {
     text(`LOCKED (${lockedNow.length}): ` + lockedNow.map(o => o.name).join(', '), 60, 680, 16, '#5a6f93', 'left');
     if (flash) { flash.t += dt; if (flash.t < .25) { g.fillStyle = (flash.net > 0 ? 'rgba(61,220,151,' : flash.net < 0 ? 'rgba(255,77,109,' : 'rgba(150,170,200,') + (.18 * (1 - flash.t / .25)) + ')'; g.fillRect(0, 0, W, H); } }
   } else if (state === 'over') {
-    text('RUN OVER', W / 2, 120, 80, '#00aeef'); text(String(run.score), W / 2, 230, 110, '#ffd23f');
+    text(KIOSK && !AUTO ? 'RUN ' + name : 'RUN OVER', W / 2, 120, 80, '#00aeef'); text(String(run.score), W / 2, 230, 110, '#ffd23f');
     text(`RANK: ${grade(run.score)}   BEST COMBO ${run.best}   ROUNDS ${run.round}   PERFECT ${run.perfect}`, W / 2, 320, 26);
     if (daily) text('DAILY SEED', W / 2, 355, 18, '#7d93b5');
     if (!run.saved && !KIOSK) { text('INITIALS: ' + (name + '___').slice(0, 3).split('').join(' '), W / 2, 430, 44); text('type 3 letters, ENTER to save', W / 2, 480, 20, '#9fb3d1'); }
-    else { board().slice(0, 8).forEach((e, i) => text(`${String(i + 1).padStart(2)}. ${e.name}  ${String(e.score).padStart(5)}`, W / 2 - 140, 400 + i * 34, 26, e.t && run.saved && e.score === run.score && e.name === (name || '???') ? '#ffd23f' : '#c6d6ee', 'left')); text('ENTER / TAP to play again', W / 2, 690, 20, '#9fb3d1'); }
+    else { board().slice(0, 8).forEach((e, i) => text(`${String(i + 1).padStart(2)}. ${e.name}  ${String(e.score).padStart(5)}`, W / 2 - 140, 400 + i * 34, 26, run.saved && e.score === run.score && e.name === (name || '???') ? '#ffd23f' : '#c6d6ee', 'left')); text('ENTER / TAP to play again', W / 2, 690, 20, '#9fb3d1'); }
     if (KIOSK && performance.now() - idleAt > 12000) { state = 'attract'; name = ''; }
   }
   if (AUTO) {

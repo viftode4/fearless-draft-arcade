@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FEARLESS • Live scores</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; min-height: 100vh; display: grid; align-content: center; padding: 5vmin; background: #070c15; color: #e8f1ff; font: 700 clamp(1rem, 3vmin, 3rem)/1.3 system-ui,sans-serif; font-variant-numeric: tabular-nums }
+  header, li { display: flex; justify-content: space-between; align-items: baseline; gap: .5em }
+  header, small { color: #87ddff; font: bold .85em monospace }
+  main { display: grid; grid-template-columns: 2fr 1fr; gap: 6vmin }
+  h1 { font-size: 2em; margin: .4em 0; letter-spacing: -.05em }
+  ol { padding: 0; margin: 0 }
+  li { border-top: 1px solid #2c4160; padding: .5em 0; font-size: 1.25em }
+  li:first-child, #last { color: #ffd23f }
+  li span { flex: 1 }
+  li small { font-size: .6em }
+  aside { text-align: center; align-self: center; padding: 3vmin; background: #121e31; border-radius: 2vmin }
+  img { display: block; width: min(32vmin, 100%); margin: .8em auto }
+  p { margin: .6em 0 }
+  a { color: #87ddff }
+  @media (max-aspect-ratio: 1/1) { main { grid-template-columns: 1fr } }
+</style>
+<header><span>FEARLESS / DRAFT ARCADE</span><span id="count"></span></header>
+<main>
+  <section>
+    <h1>Today’s top five</h1>
+    <ol id="scores"></ol>
+    <p id="last" aria-live="polite"></p>
+    <small>Local scores · Resets at midnight UTC</small>
+  </section>
+  <aside>Waiting in line?
+    <a href="draft.html"><img src="src/draft-qr.svg" alt="Scan for the phone puzzle">Play six picks</a>
+    <p>Can you hit 1,850?</p>
+  </aside>
+</main>
+<script type="module">
+  import { EVENT_KEY, readEvent } from './src/event-board.js';
+  const points = new Intl.NumberFormat('en-US');
+  function refresh() {
+    const { top, count, latest } = readEvent();
+    document.querySelector('#count').textContent = count + (count === 1 ? ' run' : ' runs');
+    const scores = document.querySelector('#scores');
+    scores.replaceChildren();
+    for (const [rank, result] of top.slice(0, 5).entries()) {
+      const row = document.createElement('li');
+      const name = document.createElement('span');
+      name.textContent = result.name;
+      const combo = document.createElement('small');
+      combo.textContent = result.best + ' streak';
+      row.append(String(rank + 1).padStart(2, '0'), name, combo, points.format(result.score));
+      scores.append(row);
+    }
+    document.querySelector('#last').textContent = latest
+      ? 'Last run ' + latest.name + ' · ' + points.format(latest.score) + ' pts'
+      : 'Be first on the board. Play the kiosk.';
+  }
+  addEventListener('storage', e => { if (!e.key || e.key === EVENT_KEY) refresh(); });
+  addEventListener('pageshow', refresh);
+  setInterval(refresh, 15000);
+  refresh();
+</script>
+</html>

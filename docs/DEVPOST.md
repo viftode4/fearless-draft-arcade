@@ -12,6 +12,10 @@ At a Cloud9 booth, one fan plays against a 45-second clock while friends in line
 [Try the draft puzzle](https://viftode4.github.io/fearless-draft-arcade/draft.html). Can you score 1,850? Every opening win caps the score at 1,685. After a miss, the game checks the possible finishes and puts you back at the first pick that cost you the target. You can hand the phone to a friend right there.
 
 ## Why it fits a Cloud9 booth
+![Live board after eight simulated offline runs](https://viftode4.github.io/fearless-draft-arcade/docs/leaderboard.png)
+
+Open [live scores](https://viftode4.github.io/fearless-draft-arcade/board.html) on a second monitor in the same browser profile as the [daily kiosk](https://viftode4.github.io/fearless-draft-arcade/?kiosk&seed=daily). The result screen gives each fan a run number. Even if they miss the top five, the crowd sees their score and the mark to beat. The two windows exchange scores through local storage, so a locally served booth works without Wi-Fi.
+
 Short run, readable from a distance, any-key start and auto-reset in kiosk mode, no initials to type, and a daily seed so everyone chases the same run.
 
 ## JetBrains tools and what each did
