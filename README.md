@@ -25,3 +25,7 @@ MIT licensed. Made by SLIME.
 - **WebStorm 2026.3 (WS-263.7307.348), headless inspections** run over the whole project with `inspect.sh` and the profile in `.idea/inspectionProfiles/`. Raw JSON reports are in `docs/webstorm-inspection/`. It flagged an unresolved `webkitAudioContext`, an unused `locked` parameter in `card()`, an unused local in the balance sim, and two undefined GitHub Actions parameters in `pages.yml`; the first two are fixed in the code.
 - Project settings (`.idea/`) are committed so the same inspections run in any JetBrains IDE.
 - Rider is the recommended engine tool for this category; this game is plain JS/canvas so it was built in WebStorm instead.
+
+## Set up the booth
+
+Open [the arcade in kiosk mode](https://viftode4.github.io/fearless-draft-arcade/?kiosk) on the main screen. The idle screen shows a code for the untimed puzzle. Print [the queue sign](https://viftode4.github.io/fearless-draft-arcade/queue.html) or leave it on a second screen so the next group can scan while a run is underway. The code opens the public puzzle even when the kiosk runs locally.

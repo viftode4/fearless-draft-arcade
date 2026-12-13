@@ -4,6 +4,17 @@ const W = 1280, H = 720;
 const q = new URLSearchParams(location.search);
 const KIOSK = q.has('kiosk'), AUTO = q.has('auto'); // ?auto = self-playing attract/demo bot (for recording)
 const draftLink = document.getElementById('draft-link');
+const queueCode = new Image();
+if (KIOSK) queueCode.src = new URL('./draft-qr.svg', import.meta.url);
+
+function drawQueueCode() {
+  if (!queueCode.naturalWidth) return;
+  const size = queueCode.naturalWidth / 2;
+  g.drawImage(queueCode, 160 - size / 2, 382 - size / 2, size, size);
+  text('WAITING IN LINE?', 160, 260, 21, '#87ddff');
+  text('Scan for 6 picks', 160, 500, 18);
+}
+
 let botAt = 0, parts = [];
 const daySeed = () => { const d = new Date(); return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); };
 const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
@@ -107,6 +118,7 @@ function frame(now) {
   if (state === 'attract') {
     text('FEARLESS', W / 2, 150, 120, '#00aeef'); text('DRAFT ARCADE · START WITH 45s', W / 2, 235, 28, '#9fb3d1');
     wheel(W / 2, 400, 90);
+    if (KIOSK) drawQueueCode();
     text('Read the threat. Pick the counter. Fearless rule: a pick is locked for 6 rounds.', W / 2, 540, 22);
     if (Math.floor(now / 500) % 2) text(KIOSK ? 'PRESS ANY KEY / TAP TO PLAY' : 'PRESS SPACE / TAP TO PLAY', W / 2, 620, 34, '#ffd23f');
     const b = board().slice(0, 5); b.forEach((e, i) => text(`${i + 1}. ${e.name}  ${e.score}`, 1060, 90 + i * 30, 20, '#9fb3d1', 'left'));
