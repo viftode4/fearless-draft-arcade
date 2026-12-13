@@ -1,5 +1,5 @@
 import {newRun,deal,pick,rel,roundTime} from '../src/logic.js';
-function play(seed,mode,react){const r=newRun(seed);let t=0;
+function play(seed,mode,react){const r=newRun(seed);
  while(r.clock>0&&r.round<400){deal(r);let best=-1,bs=-9;
   r.hand.forEach((o,i)=>{let n=0;for(const th of r.threats)n+=rel(o.type,th);if(mode==='rand')n=Math.random();if(n>bs){bs=n;best=i}});
   const rt=roundTime(r.round);const used=Math.min(rt,react); // seconds spent

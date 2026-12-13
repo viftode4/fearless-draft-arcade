@@ -15,7 +15,7 @@ At a Cloud9 booth, one fan plays against a 45-second clock while friends in line
 Short run, readable from a distance, any-key start and auto-reset in kiosk mode, no initials to type, and a daily seed so everyone chases the same run.
 
 ## JetBrains tools and what each did
-- **WebStorm 2026.3 headless inspections** over the whole project; the committed profile in `.idea/` re-runs in any JetBrains IDE. Raw reports: `docs/webstorm-inspection/`. They found an unresolved `webkitAudioContext`, an unused parameter and local, and two undefined GitHub Actions parameters; two were fixed in code.
+- **WebStorm 2026.3 headless inspections** over the whole project; the committed profile in `.idea/` re-runs in any JetBrains IDE. Raw reports: `docs/webstorm-inspection/`. They found an unresolved `webkitAudioContext`, an unused parameter and local, and two undefined GitHub Actions parameters; we removed both unused symbols and kept the audio fallback. [Read the WebStorm case study](https://github.com/viftode4/fearless-draft-arcade/blob/main/docs/WEBSTORM.md).
 - Rider: recommended for this category; the game is plain JS/canvas, so WebStorm was the fit.
 
 ## Methodology

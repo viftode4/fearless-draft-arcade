@@ -31,3 +31,5 @@ MIT licensed. Made by SLIME.
 ## Set up the booth
 
 Open [the arcade in kiosk mode](https://viftode4.github.io/fearless-draft-arcade/?kiosk) on the main screen. The idle screen shows a code for the untimed puzzle. Print [the queue sign](https://viftode4.github.io/fearless-draft-arcade/queue.html) or leave it on a second screen so the next group can scan while a run is underway. The code opens the public puzzle even when the kiosk runs locally.
+
+[WebStorm inspection case study and kiosk tests](docs/WEBSTORM.md)

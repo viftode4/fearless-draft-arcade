@@ -20,8 +20,23 @@ const daySeed = () => { const d = new Date(); return d.getUTCFullYear() * 10000 
 const FONT = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
 let state = 'attract', run = null, tLeft = 0, tMax = 1, name = '', flash = null, popups = [], shake = 0, idleAt = 0, daily = false;
 const BOARD_KEY = 'fearless.board.v1';
-const board = () => { try { return JSON.parse(localStorage.getItem(BOARD_KEY)) || []; } catch { return []; } };
-const saveBoard = (e) => { const b = board(); b.push(e); b.sort((x, y) => y.score - x.score); localStorage.setItem(BOARD_KEY, JSON.stringify(b.slice(0, 50))); };
+// Keep the leaderboard usable in kiosks with storage disabled or full.
+let scores;
+function board() {
+  if (!scores) {
+    try {
+      const stored = JSON.parse(localStorage.getItem(BOARD_KEY));
+      if (Array.isArray(stored)) scores = stored.filter(e => Number.isFinite(e?.score)).slice(0, 50);
+    } catch { /* Local scores are optional. */ }
+    scores ??= [];
+  }
+  return scores;
+}
+function saveBoard(entry) {
+  scores = [...board(), entry].sort((a, b) => b.score - a.score).slice(0, 50);
+  try { localStorage.setItem(BOARD_KEY, JSON.stringify(scores)); }
+  catch { /* Retain scores in memory for the rest of the event. */ }
+}
 
 // ---- audio (WebAudio, no assets)
 let ac = null;
@@ -73,6 +88,7 @@ function card(i, o, x, y, w, h) {
 const cardRect = (i) => [60 + i * 238, 450, 218, 190];
 
 function startRun() {
+  parts = []; shake = 0;
   daily = q.get('seed') === 'daily';
   run = newRun(daily ? daySeed() : (Date.now() & 0x7fffffff)); next(); state = 'play'; flash = null; popups = [];
 }
@@ -93,6 +109,7 @@ function end() {
   if (KIOSK) { name = name || 'C9'; saveBoard({ name, score: run.score, best: run.best, daily, t: Date.now() }); }
 }
 addEventListener('keydown', (e) => {
+  if (e.repeat) return;
   if (ac && ac.state === 'suspended') ac.resume();
   if (state === 'attract') { if (KIOSK || e.key === ' ' || e.key === 'Enter') startRun(); return; }
   if (state === 'play') { const n = parseInt(e.key, 10); if (n >= 1 && n <= 5) choose(n - 1); return; }
@@ -103,7 +120,11 @@ addEventListener('keydown', (e) => {
   }
 });
 cv.addEventListener('pointerdown', (e) => {
-  const r = cv.getBoundingClientRect(), sx = W / r.width, sy = H / r.height; const x = (e.clientX - r.left) * sx, y = (e.clientY - r.top) * sy;
+  // The canvas bitmap is centered by object-fit: contain.
+  const r = cv.getBoundingClientRect();
+  const scale = Math.min(r.width / W, r.height / H);
+  const x = (e.clientX - r.left - r.width / 2) / scale + W / 2;
+  const y = (e.clientY - r.top - r.height / 2) / scale + H / 2;
   if (state === 'attract') return startRun();
   if (state === 'play') for (let i = 0; i < 5; i++) { const [cx, cy, w, h] = cardRect(i); if (x > cx && x < cx + w && y > cy && y < cy + h) return choose(i); }
   if (state === 'over') { if (!run.saved && !KIOSK) { saveBoard({ name: name || '???', score: run.score, best: run.best, daily, t: Date.now() }); run.saved = true; } else { state = 'attract'; name = ''; } }
@@ -114,7 +135,8 @@ function frame(now) {
   draftLink.hidden = state !== 'attract' || KIOSK || AUTO;
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   bg(now);
-  if (shake > 0) { g.save(); g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; }
+  const shaking = shake > .5;
+  if (shaking) { g.save(); g.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; }
   if (state === 'attract') {
     text('FEARLESS', W / 2, 150, 120, '#00aeef'); text('DRAFT ARCADE · START WITH 45s', W / 2, 235, 28, '#9fb3d1');
     wheel(W / 2, 400, 90);
@@ -159,7 +181,7 @@ function frame(now) {
   parts = parts.filter(p => p.t < .6);
   for (const p of popups) { p.t += dt; p.y -= 40 * dt; text(p.s, p.x, p.y, 36, p.c); }
   popups = popups.filter(p => p.t < .8);
-  if (shake > .5) g.restore();
+  if (shaking) g.restore();
   requestAnimationFrame(frame);
 }
 if (q.has('demo')) startRun();
