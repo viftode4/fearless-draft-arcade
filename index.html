@@ -4,7 +4,8 @@
 <title>FEARLESS — Draft Arcade</title>
 <style>html,body{margin:0;height:100%;background:#05080f;overflow:hidden;touch-action:manipulation}
 canvas{display:block;width:100vw;height:100vh;object-fit:contain}
-#draft-link{position:fixed;bottom:.75rem;left:.75rem;padding:.45rem .65rem;background:#121e31;border:1px solid #2c4160;border-radius:.4rem;color:#87ddff;font:600 .85rem system-ui,sans-serif}</style></head>
+#draft-link{position:fixed;bottom:.75rem;left:.75rem;padding:.45rem .65rem;background:#121e31;border:1px solid #2c4160;border-radius:.4rem;color:#87ddff;font:600 .85rem system-ui,sans-serif}#rot{display:none;position:fixed;left:0;right:0;top:12%;text-align:center;color:#ffd23f;font:700 22px/1.4 monospace;pointer-events:none}#rot small{font-size:15px;color:#9fd8ff}#rot a{pointer-events:auto;color:#9fd8ff}@media(orientation:portrait) and (max-width:600px){#rot{display:block}}</style></head>
 <body><canvas id="c" width="1280" height="720"></canvas>
+<div id="rot">Turn your phone sideways to play<br><small>or try the <a href="draft.html">Draft puzzle</a> in portrait</small></div>
 <a href="draft.html" id="draft-link" hidden>Draft puzzle</a>
 <script type="module" src="src/main.js"></script></body></html>
