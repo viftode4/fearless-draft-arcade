@@ -29,3 +29,6 @@ Pure rules in `src/logic.js` with node tests (`npm test`). `tools/balance-sim.mj
 JavaScript, HTML canvas, WebAudio, GitHub Pages, WebStorm.
 
 **Bonus prize (Best AI-Powered Workflow Story)** The rules accept a public write-up file in the repository, so this entry does not wait on the YouTube link. Use https://github.com/viftode4/fearless-draft-arcade/blob/main/docs/WEBSTORM.md . It records what WebStorm 2026.3 headless inspections caught, with the reports. It does not describe Junie or Air use, because we did not use them. Do not claim them.
+
+## Testing honesty
+No human playtest has been run. Checks so far are automated: scripted 390px phone playback and tap tests, plus a screenshot read of the first screen. Do not claim stranger first-tap timing in the entry; say it was not measured.
