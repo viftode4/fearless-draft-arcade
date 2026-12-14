@@ -4,7 +4,7 @@
 **Tagline:** Counter-pick the threat before the bar runs out. Each pick locks for six rounds.
 **Repo:** https://github.com/viftode4/fearless-draft-arcade (MIT)
 **Play:** https://viftode4.github.io/fearless-draft-arcade/ (`?kiosk` booth mode, `?seed=daily` shared daily run)
-**Demo preview** [Watch the game and puzzle](https://viftode4.github.io/fearless-draft-arcade/demo.html). The submission form requires the public YouTube link.
+**Demo preview** [Watch the game and puzzle](https://viftode4.github.io/fearless-draft-arcade/demo.html). Public video (Vimeo, fallback; rules say YouTube): https://vimeo.com/1255152739
 
 ## What it is
 At a Cloud9 booth, one fan plays against a 45-second clock while friends in line can try the six-pick puzzle on their phones. Each round a threat of one of five classes appears. You pick the counter from five operatives. Counters form a five-way cycle. The Fearless rule from pro League draft applies: a pick is locked for 6 rounds. From round 11 two threats arrive at once. Perfect picks add time, wrong picks cost time and break the combo. All art, names and sound are original and generated in code (no Riot assets).
