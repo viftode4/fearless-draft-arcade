@@ -4,8 +4,36 @@
 <title>FEARLESS — Draft Arcade</title>
 <style>html,body{margin:0;height:100%;background:#05080f;overflow:hidden;touch-action:manipulation}
 canvas{display:block;width:100vw;height:100vh;object-fit:contain}
-#draft-link{position:fixed;bottom:.75rem;left:.75rem;padding:.45rem .65rem;background:#121e31;border:1px solid #2c4160;border-radius:.4rem;color:#87ddff;font:600 .85rem system-ui,sans-serif}#rot{display:none;position:fixed;left:0;right:0;top:12%;text-align:center;color:#ffd23f;font:700 22px/1.4 monospace;pointer-events:none}#rot small{font-size:15px;color:#9fd8ff}#rot a{pointer-events:auto;color:#9fd8ff}@media(orientation:portrait) and (max-width:600px){#rot{display:block}}</style></head>
+#draft-link{position:fixed;bottom:.75rem;left:.75rem;padding:.45rem .65rem;background:#121e31;border:1px solid #2c4160;border-radius:.4rem;color:#87ddff;font:600 .85rem system-ui,sans-serif}
+#opening { display:none }
+@media (orientation:portrait) and (max-width:600px) {
+  #draft-link { display:none }
+  #draft-link:not([hidden]) + #opening {
+    display:grid; position:fixed; inset:0; overflow:auto; background:radial-gradient(ellipse at 70% 0%,#102744,transparent 65%),#05080f;
+    color:#e8f1ff; font:1rem/1.45 system-ui,sans-serif; padding:5vw; align-content:safe center;
+  }
+  #opening b { color:#66d5ff; font:800 .85rem monospace; letter-spacing:.13em }
+  #opening h1 { margin:.6em 0 .25em; font-size:clamp(2rem,9vw,3rem); line-height:1.04; letter-spacing:-.05em }
+  #opening p { color:#b6c7df; margin:.5rem 0 1.2rem }
+  #opening h2 { font-size:1rem; margin:.3rem 0 .75rem }
+  #openers { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem }
+  #openers a { display:grid; padding:.7rem; background:#121e31; color:#fff; font-weight:700; text-decoration:none; border-radius:.6rem; border-top:3px solid var(--t) }
+  #openers a:active { background:#204168 }
+  #openers small { color:var(--t); font:700 .72rem monospace; margin-bottom:.2em }
+  #openers span { font-size:.85rem; color:#c0d0e6; font-weight:500 }
+  #opening footer { margin-top:1.3rem; font-size:.88rem; color:#b6c7df }
+  #opening footer a { color:#87ddff; display:block; padding:.45rem 0 }
+}
+</style></head>
 <body><canvas id="c" width="1280" height="720"></canvas>
-<div id="rot">Turn your phone sideways to play<br><small>or try the <a href="draft.html">Draft puzzle</a> in portrait</small></div>
 <a href="draft.html" id="draft-link" hidden>Draft puzzle</a>
+<main id="opening">
+  <b>FEARLESS / DRAFT ARCADE</b>
+  <h1>Beat a five-win streak.</h1>
+  <p>Six picks. Each operative plays once. Pick your opener to reveal your rival’s move.</p>
+  <h2>Round 1 · Counter LANCE</h2>
+  <div id="openers"></div>
+  <footer><a href="draft.html?race=252">See all six threats before picking</a><a href="draft.html">Play solo or enter a rival code</a>Turn sideways for the 45-second arcade.</footer>
+</main>
+<script type="module" src="src/opening.js"></script>
 <script type="module" src="src/main.js"></script></body></html>

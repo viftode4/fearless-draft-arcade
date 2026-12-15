@@ -14,6 +14,8 @@ Run: `python3 -m http.server` then open `index.html`. Tests: `npm test` (the rul
 
 ## Draft puzzle
 
+On a portrait phone, the arcade home page opens with six playable cards. Tap one to start round two against rival 252, or inspect the threat schedule before picking. Turn sideways for the timed arcade. Kiosk mode always opens the arcade.
+
 Open `draft.html` for a six-round challenge with an untimed, visible threat schedule. Each operative can play once. The challenge uses the arcade's combo and matchup scoring with the time bonus fixed at its maximum. The goal is 1,850 points. After a miss, retry the first round that made the target unreachable. Earlier picks stay locked.
 
 To race a friend, finish a draft and give them the three digits shown with your score. Under **Play against a friend** they enter the code and tap **Race** to start a fresh draft. Each pick reveals the matching rival pick. The code encodes the whole order, so anyone can replay it. It cannot verify identity or prevent cheating.

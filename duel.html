@@ -441,6 +441,9 @@ const invited = new URLSearchParams(location.search).get('race');
 if (/^[1-8][0-9]{2}$/.test(invited) && Number(invited) <= 819) {
   codeInput.value = invited;
   rival = readDraft(invited);
+  const opener = new URLSearchParams(location.search).get('open');
+  const id = ROSTER.find(pick => String(pick) === opener);
+  if (id !== undefined) picks.push(id);
   solo.hidden = false;
 }
 render();
