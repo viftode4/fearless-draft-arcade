@@ -19,3 +19,9 @@ test('reject invalid rivals and unfinished runs', () => {
   assert.throws(() => draftCode([]), RangeError);
   assert.throws(() => draftCode(Array(6).fill(1)), RangeError);
 });
+
+test('the demo rival leads for five rounds before the final swing', () => {
+  const scores = code => readDraft(code).map((_, i, line) => replayDraft(line.slice(0, i + 1)).score);
+  assert.deepEqual(scores('252'), [160, 360, 750, 1205, 1725, 1685]);
+  assert.deepEqual(scores('734'), [0, 160, 485, 875, 1330, 1850]);
+});

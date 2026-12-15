@@ -87,6 +87,9 @@ function render() {
       : miss.index === 0
         ? 'Sentry can’t win any round. When can you afford to lose without giving up points or a streak?'
         : 'Your earlier picks still work. Save a HEX for round six and aim for two counters on every double threat.';
+    const link = document.querySelector('#race-link');
+    link.hidden = location.protocol === 'file:';
+    link.href = '?race=' + draftCode(picks);
     if (miss) {
       retry.textContent = 'Retry round ' + (miss.index + 1);
       retry.onclick = () => {
@@ -157,4 +160,11 @@ restart.addEventListener('click', () => {
   render();
   roster.querySelector('button').focus();
 });
+// A shared link starts a new race. Ignore unrelated or malformed parameters.
+const invited = new URLSearchParams(location.search).get('race');
+if (/^[1-8][0-9]{2}$/.test(invited) && Number(invited) <= 819) {
+  codeInput.value = invited;
+  rival = readDraft(invited);
+  solo.hidden = false;
+}
 render();
