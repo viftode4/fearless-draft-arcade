@@ -18,7 +18,7 @@ Open `draft.html` for a six-round challenge with an untimed, visible threat sche
 
 To race a friend, finish a draft and give them the three digits shown with your score. Under **Play against a friend** they enter the code and tap **Race** to start a fresh draft. Each pick reveals the matching rival pick. The code encodes the whole order, so anyone can replay it. It cannot verify identity or prevent cheating.
 
-For a booth with no network, run `node tools/build-duel.mjs` and copy just `duel.html` to each device. The Pages build generates the same download.
+For a booth with no network, run `node tools/build-duel.mjs` and copy just `duel.html` to each device. Commit the rebuilt file with any changes. The Pages workflow checks that the download matches the source.
 
 Run `node tools/verify-draft-puzzle.mjs` to enumerate all 720 possible drafts and see the best reachable score for each opening.
 

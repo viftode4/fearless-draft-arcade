@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070c15">
+  <title>FEARLESS — Draft Puzzle</title>
+  <style>:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #070c15;
+  color: #e8f1ff;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { width: min(100% - 2rem, 57rem); margin: 0 auto; padding: 2rem 0 3rem; }
+a { color: #87ddff; }
+header { border-bottom: 1px solid #2c4160; padding-bottom: 1rem; margin-bottom: 1.5rem; }
+h1 { font-size: clamp(2.4rem, 7vw, 4.7rem); letter-spacing: -.06em; line-height: 1; margin: 1rem 0 .75rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+p { line-height: 1.5; margin: .5rem 0; color: #b6c7df; }
+.schedule, .roster { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .55rem; }
+.schedule { padding: 0; list-style: none; margin: 0; }
+.schedule li, .roster button { padding: .65rem; background: #121e31; border: 1px solid #2c4160; border-radius: .55rem; }
+.schedule li { min-height: 6rem; }
+.schedule li[aria-current] { border-color: #87ddff; box-shadow: inset 0 0 0 1px #87ddff; }
+.schedule span, .roster span { display: block; font-size: .79rem; }
+.schedule .threats { color: #e8f1ff; margin: .25rem 0; }
+.schedule .result { color: #b6c7df; }
+.rules { margin-top: .75rem; }
+.cycle { color: #e8f1ff; font-weight: 650; }
+.roster-header, .controls { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1rem; }
+.roster-header { margin-top: 1.7rem; justify-content: space-between; }
+.roster-header p { color: #87ddff; font-weight: 700; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.roster button { text-align: left; min-height: 5.25rem; border-top: 3px solid var(--class-color); }
+.roster strong { display: block; overflow-wrap: anywhere; }
+.roster span { color: #b6c7df; margin-top: .25rem; }
+button:disabled { opacity: .58; cursor: default; }
+button:not(:disabled):hover { background: #203450; }
+.controls { margin-top: 1rem; }
+.controls button { padding: .5rem .75rem; background: #121e31; border: 1px solid #2c4160; border-radius: .4rem; }
+@media (max-width: 720px) {
+  .schedule, .roster { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+[hidden] { display: none; }
+summary { color: #87ddff; cursor: pointer; margin-top: .75rem; }
+#review { padding: 1rem; border-radius: .6rem; background: #102941; }
+#review strong { color: #87ddff; font-size: 1.15rem; }
+#retry { background: #87ddff; color: #070c15; border: 0; border-radius: .4rem; font-weight: bold; padding: .7rem 1rem; }
+.schedule .miss { border-color: #ffd23f; background: #302719; }
+@media (max-width: 720px), (max-height: 800px) {
+  main { padding: .75rem 0; }
+  header { padding-bottom: .35rem; margin-bottom: .7rem; }
+  h1 { font-size: 2rem; margin: .5rem 0; }
+  p { font-size: .92rem; line-height: 1.35; }
+  .roster-header { margin-top: .5rem; gap: .3rem; }
+  .roster-header h2 { margin: 0; }
+  .schedule li, .roster button { padding: .4rem; }
+  .schedule li { min-height: 5.9rem; }
+  .schedule span, .roster span { font-size: .75rem; }
+  .controls { margin-top: .6rem; }
+}
+#challenge { margin-top: 1rem; }
+#challenge summary { color: #87ddff; cursor: pointer; }
+#challenge input { font: inherit; padding: .5rem; }
+#duel, #pass, .opponent { color: #76efc3; font-weight: 650; }
+#invalid { color: #ffd23f; }
+</style>
+</head>
+<body>
+  <main>
+    FEARLESS · Offline
+    <header>
+      <h1>Draft puzzle</h1>
+      <p>Score 1,850 in six rounds. Each operative can play once. Each win adds 25% of base value to the next win. A loss resets the streak. Your score can’t go below zero.</p>
+    </header>
+    <section aria-labelledby="schedule-heading">
+      <h2 id="schedule-heading">Threat schedule</h2>
+      <ol class="schedule" id="schedule"></ol>
+      <details><summary>How matchups work</summary><p class="rules">Each class beats the next two in this cycle. Against two threats, add the matchups together.</p>
+      <p class="cycle" id="cycle"></p></details>
+    </section>
+    <section aria-labelledby="roster-heading">
+      <div class="roster-header">
+        <h2 id="roster-heading">Your roster</h2>
+        <p id="status" role="status"></p>
+      </div>
+      <p id="duel" role="status" hidden></p>
+      <aside id="review" aria-live="polite" hidden>
+        <strong id="headline"></strong>
+        <p id="pass"></p>
+        <p id="reason"></p>
+        <button id="retry" type="button"></button>
+      </aside>
+      <div class="roster" id="roster"></div>
+      <div class="controls">
+        <button type="button" id="undo">Undo last pick</button>
+        <button type="button" id="restart">Start over</button>
+      </div>
+      <details id="challenge">
+        <summary>Play against a friend</summary>
+        <p>Finish six picks and give a friend your three digits. Each rival pick appears after you lock yours. Pass a copy of this file to play offline.</p>
+        <form class="controls">
+          <label>Rival code <input required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" size="3" placeholder="123"></label>
+          <button>Race</button>
+          <button type="button" id="solo" hidden>Remove rival</button>
+        </form>
+        <p id="invalid" role="alert"></p>
+      </details>
+    </section>
+  </main>
+  <script type="module">// Pure game rules for FEARLESS. No DOM, so it runs under node --test.
+const TYPES = [
+  { id: 0, name: 'BULWARK', color: '#2dd4ff', shape: 'square' },
+  { id: 1, name: 'RAZOR',   color: '#ff4d6d', shape: 'triangle' },
+  { id: 2, name: 'HEX',     color: '#b57bff', shape: 'diamond' },
+  { id: 3, name: 'LANCE',   color: '#ffd23f', shape: 'circle' },
+  { id: 4, name: 'WARDEN',  color: '#3ddc97', shape: 'hex' },
+];
+const NAMES = [
+  ['Rampart', 'Keystone', 'Anvil'], ['Sliver', 'Knifewind', 'Ember'], ['Murmur', 'Sigil', 'Veil'],
+  ['Pinpoint', 'Longshot', 'Tracer'], ['Lattice', 'Sentry', 'Mooring']];
+const OPERATIVES = NAMES.flatMap((ns, t) => ns.map((name, v) => ({ id: t * 3 + v, type: t, name })));
+
+// Type t is strong against t+1 and t+2 (mod 5) and weak against t-1 and t-2.
+function rel(pick, threat) {
+  const d = (threat - pick + 5) % 5;
+  if (d === 0) return 0;
+  return d <= 2 ? 1 : -1;
+}
+
+// Small seeded PRNG so a daily seed gives everyone the same run.
+function rng(seed) {
+  let s = seed >>> 0 || 1;
+  return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+}
+
+const LOCK_ROUNDS = 6; // Fearless rule: a picked operative is locked for 6 rounds
+const START_TIME = 45;
+
+function newRun(seed = Date.now()) {
+  return { rand: rng(seed), round: 0, score: 0, combo: 0, best: 0, clock: START_TIME,
+    locked: {}, perfect: 0, over: false, hand: [], threats: [], log: [] };
+}
+
+function roundTime(round) { return Math.max(1.6, 4.2 - round * 0.09); }
+function threatCount(round) { return round >= 10 ? 2 : 1; }
+
+function deal(run) {
+  const r = run.rand;
+  const pool = OPERATIVES.filter(o => !(run.locked[o.id] > run.round));
+  const hand = [];
+  while (hand.length < 5 && pool.length) hand.push(pool.splice(Math.floor(r() * pool.length), 1)[0]);
+  // Threats are drawn after the hand from what one hand card beats, so every round is winnable.
+  const ans = hand[Math.floor(r() * hand.length)];
+  const beaten = [0, 1, 2, 3, 4].filter(t => rel(ans.type, t) > 0);
+  const ok = [0, 1, 2, 3, 4].filter(t => rel(ans.type, t) >= 0);
+  const n = threatCount(run.round);
+  run.threats = [beaten[Math.floor(r() * beaten.length)]];
+  while (run.threats.length < n) run.threats.push(ok[Math.floor(r() * ok.length)]);
+  run.threats.sort(() => r() - 0.5);
+  run.hand = hand;
+  run.dealtAt = run.round;
+  return run;
+}
+
+// pickIndex: 0..4, or -1 for timeout.
+function pick(run, pickIndex, timeLeftFrac = 0.5) {
+  const threats = run.threats;
+  let net = 0;
+  let o = null;
+  if (pickIndex >= 0 && run.hand[pickIndex]) {
+    o = run.hand[pickIndex];
+    for (const t of threats) net += rel(o.type, t);
+    run.locked[o.id] = run.round + LOCK_ROUNDS + 1;
+  } else net = -threats.length;
+  let pts = 0;
+  if (net > 0) {
+    run.combo += 1;
+    pts = Math.round((100 * net + 60 * timeLeftFrac) * Math.min(1 + 0.25 * (run.combo - 1), 3));
+    run.clock += net >= threats.length ? 0.35 : 0.1;
+    if (net >= threats.length) run.perfect += 1;
+  } else if (net === 0) { pts = 10; }
+  else { run.combo = 0; pts = -40; run.clock -= 3; }
+  run.clock -= 0.012 * run.round; // tempo tax: the run always ends, even for a perfect player
+  run.score = Math.max(0, run.score + pts);
+  run.best = Math.max(run.best, run.combo);
+  run.log.push({ round: run.round, pick: o && o.id, net, pts });
+  run.round += 1;
+  return { net, pts };
+}
+
+function grade(score) {
+  if (score >= 22000) return 'CHAMPION';
+  if (score >= 12000) return 'ANALYST';
+  if (score >= 5000) return 'COACH';
+  if (score >= 1500) return 'SCOUT';
+  return 'ROOKIE';
+}
+
+
+
+// A fixed, untimed draft. Each pick locks for the remainder of this six-round match.
+const ROSTER = [1, 3, 6, 8, 11, 13];
+const THREATS = [[3], [3], [3, 4], [4, 4], [2, 1], [4, 3]];
+const TARGET = 1850;
+
+function matchup(id, threats) {
+  return threats.reduce((net, threat) => net + rel(OPERATIVES[id].type, threat), 0);
+}
+
+function replayDraft(picks) {
+  const run = newRun(1);
+  for (const id of picks) {
+    if (run.round >= THREATS.length || !ROSTER.includes(id) || run.locked[id] > run.round) {
+      throw new RangeError('Illegal draft pick');
+    }
+    run.hand = [OPERATIVES[id]];
+    run.threats = THREATS[run.round];
+    pick(run, 0, 1);
+  }
+  return run;
+}
+
+// Cache the best attainable score below each ordered prefix of the 720 drafts.
+const ceilings = new Map();
+function bestFinish(picks) {
+  const key = picks.join(',');
+  if (!ceilings.has(key)) {
+    const next = ROSTER.filter(id => !picks.includes(id));
+    const score = next.length
+      ? Math.max(...next.map(id => bestFinish([...picks, id])))
+      : replayDraft(picks).score;
+    ceilings.set(key, score);
+  }
+  return ceilings.get(key);
+}
+
+function turningPoint(picks) {
+  for (let i = 0; i < picks.length; i++) {
+    const ceiling = bestFinish(picks.slice(0, i + 1));
+    if (ceiling < TARGET) return { index: i, ceiling };
+  }
+  return null;
+}
+
+// Mixed-radix rank in roster order. Offset by 100 so every code has three digits.
+function draftCode(picks) {
+  if (picks.length !== ROSTER.length) throw new RangeError('Incomplete draft');
+  const remaining = [...ROSTER];
+  let rank = 0;
+  for (const id of picks) {
+    const index = remaining.indexOf(id);
+    if (index < 0) throw new RangeError('Illegal draft pick');
+    rank = rank * remaining.length + index;
+    remaining.splice(index, 1);
+  }
+  return String(rank + 100);
+}
+
+function readDraft(code) {
+  if (typeof code !== 'string' || !/^[1-8][0-9]{2}$/.test(code)) throw new RangeError('Invalid code');
+  let rank = Number(code) - 100;
+  const digits = [];
+  for (let base = 1; base <= ROSTER.length; base++) {
+    digits.unshift(rank % base);
+    rank = Math.floor(rank / base);
+  }
+  if (rank) throw new RangeError('Invalid code');
+  const remaining = [...ROSTER];
+  return digits.map(index => remaining.splice(index, 1)[0]);
+}
+
+
+
+
+const schedule = document.querySelector('#schedule');
+const roster = document.querySelector('#roster');
+const status = document.querySelector('#status');
+const undo = document.querySelector('#undo');
+const restart = document.querySelector('#restart');
+const review = document.querySelector('#review');
+const retry = document.querySelector('#retry');
+const picks = [];
+let rival = null;
+const duel = document.querySelector('#duel');
+const solo = document.querySelector('#solo');
+const codeInput = document.querySelector('#challenge input');
+const invalid = document.querySelector('#invalid');
+
+function setRival(line) {
+  rival = line;
+  invalid.textContent = '';
+  solo.hidden = !line;
+  document.querySelector('#challenge').open = false;
+  picks.length = 0;
+  render();
+  roster.querySelector('button').focus();
+}
+
+document.querySelector('#challenge form').addEventListener('submit', event => {
+  event.preventDefault();
+  let line;
+  try {
+    line = readDraft(codeInput.value);
+  } catch {
+    invalid.textContent = 'Enter a code from 100 to 819.';
+    return;
+  }
+  setRival(line);
+});
+solo.onclick = () => {
+  codeInput.value = '';
+  setRival(null);
+};
+const signed = points => (points >= 0 ? '+' : '−') + Math.abs(points);
+const format = new Intl.NumberFormat('en-US');
+const typeName = id => TYPES[id].name;
+const cycle = TYPES.map(type => type.name);
+document.querySelector('#cycle').textContent = [...cycle, cycle[0]].join(' → ');
+
+function appendText(parent, tag, content, className = '') {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = content;
+  parent.append(element);
+  return element;
+}
+
+function render() {
+  const run = replayDraft(picks);
+  const completed = run.round === THREATS.length;
+  const score = 'Score ' + format.format(run.score);
+  status.textContent = completed
+    ? score + (run.score === TARGET ? ' · Target reached' : ' · Target missed')
+    : score + ' · Round ' + (run.round + 1) + ' of ' + THREATS.length;
+  undo.disabled = restart.disabled = picks.length === 0;
+
+  duel.hidden = !rival;
+  if (rival) {
+    const opponent = replayDraft(rival.slice(0, picks.length));
+    const gap = run.score - opponent.score;
+    const outcome = gap === 0 ? 'Tied' : (gap > 0 ? 'Ahead by ' : 'Behind by ') + Math.abs(gap);
+    duel.textContent = 'Rival ' + draftCode(rival) + ' · ' + format.format(opponent.score) +
+      ' pts · ' + (completed ? 'Final · ' : '') + outcome;
+  }
+
+  const miss = completed && turningPoint(picks);
+  review.hidden = !completed;
+  retry.hidden = !miss;
+  roster.hidden = completed;
+  if (completed) {
+    document.querySelector('#pass').textContent = 'Your code · ' + draftCode(picks) + ' — Can a friend beat it?';
+    document.querySelector('#headline').textContent = miss
+      ? 'Best possible after ' + OPERATIVES[picks[miss.index]].name + ' in round ' + (miss.index + 1) +
+        ' · ' + format.format(miss.ceiling)
+      : 'Perfect draft · Five straight wins after a loss';
+    document.querySelector('#reason').textContent = !miss
+      ? 'Sentry took the loss at zero. You saved a HEX for the final double counter worth 520.'
+      : miss.index === 0
+        ? 'Sentry can’t win any round. When can you afford to lose without giving up points or a streak?'
+        : 'Your earlier picks still work. Save a HEX for round six and aim for two counters on every double threat.';
+    if (miss) {
+      retry.textContent = 'Retry round ' + (miss.index + 1);
+      retry.onclick = () => {
+        picks.length = miss.index;
+        render();
+        roster.querySelector('button:enabled').focus();
+      };
+    }
+  }
+
+  let total = 0;
+  schedule.replaceChildren();
+  THREATS.forEach((threats, index) => {
+    const row = document.createElement('li');
+    if (index === run.round) row.setAttribute('aria-current', 'step');
+    appendText(row, 'strong', 'Round ' + (index + 1));
+    appendText(row, 'span', threats.map(typeName).join(' + '), 'threats');
+    const result = run.log[index];
+    if (result) {
+      const delta = Math.max(-total, result.pts);
+      total += delta;
+      const signedPoints = delta === 0 ? 'Loss · 0' : signed(delta);
+      if (miss && index === miss.index) row.className = 'miss';
+      appendText(row, 'span', OPERATIVES[result.pick].name + ' · ' + signedPoints, 'result');
+    }
+    if (result && rival) appendText(row, 'span', 'vs ' + OPERATIVES[rival[index]].name, 'opponent');
+    schedule.append(row);
+  });
+
+  roster.replaceChildren();
+  if (completed) return;
+  for (const id of ROSTER) {
+    const operative = OPERATIVES[id];
+    const button = document.createElement('button');
+    const locked = picks.includes(id);
+    button.type = 'button';
+    button.disabled = completed || locked;
+    button.style.setProperty('--class-color', TYPES[operative.type].color);
+    appendText(button, 'strong', operative.name);
+    appendText(button, 'span', typeName(operative.type));
+    if (locked) {
+      appendText(button, 'span', 'Locked');
+    } else {
+      const net = matchup(id, THREATS[run.round]);
+      const outcome = net > 0 ? 'Win' : net === 0 ? 'Draw' : 'Loss';
+      const delta = replayDraft([...picks, id]).score - run.score;
+      appendText(button, 'span', outcome + ' ' + (delta === 0 ? '0' : signed(delta)));
+    }
+    button.addEventListener('click', event => {
+      picks.push(id);
+      render();
+      if (!review.hidden) {
+        review.scrollIntoView({ block: 'nearest' });
+        if (event.detail === 0) (retry.hidden ? restart : retry).focus();
+      } else if (event.detail === 0) (roster.querySelector('button:enabled') || undo).focus();
+    });
+    roster.append(button);
+  }
+}
+
+undo.addEventListener('click', () => {
+  picks.pop();
+  render();
+  if (undo.disabled) roster.querySelector('button').focus();
+});
+restart.addEventListener('click', () => {
+  picks.length = 0;
+  render();
+  roster.querySelector('button').focus();
+});
+render();
+</script>
+</body>
+</html>

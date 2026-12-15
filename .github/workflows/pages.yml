@@ -9,7 +9,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm test
-      - run: node tools/build-duel.mjs
+      - run: node tools/build-duel.mjs && git diff --exit-code -- duel.html
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
   deploy:
