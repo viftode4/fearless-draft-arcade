@@ -43,3 +43,30 @@ export function turningPoint(picks) {
   }
   return null;
 }
+
+// Mixed-radix rank in roster order. Offset by 100 so every code has three digits.
+export function draftCode(picks) {
+  if (picks.length !== ROSTER.length) throw new RangeError('Incomplete draft');
+  const remaining = [...ROSTER];
+  let rank = 0;
+  for (const id of picks) {
+    const index = remaining.indexOf(id);
+    if (index < 0) throw new RangeError('Illegal draft pick');
+    rank = rank * remaining.length + index;
+    remaining.splice(index, 1);
+  }
+  return String(rank + 100);
+}
+
+export function readDraft(code) {
+  if (typeof code !== 'string' || !/^[1-8][0-9]{2}$/.test(code)) throw new RangeError('Invalid code');
+  let rank = Number(code) - 100;
+  const digits = [];
+  for (let base = 1; base <= ROSTER.length; base++) {
+    digits.unshift(rank % base);
+    rank = Math.floor(rank / base);
+  }
+  if (rank) throw new RangeError('Invalid code');
+  const remaining = [...ROSTER];
+  return digits.map(index => remaining.splice(index, 1)[0]);
+}

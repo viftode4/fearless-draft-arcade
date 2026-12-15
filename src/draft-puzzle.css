@@ -55,3 +55,8 @@ summary { color: #87ddff; cursor: pointer; margin-top: .75rem; }
   .schedule span, .roster span { font-size: .75rem; }
   .controls { margin-top: .6rem; }
 }
+#challenge { margin-top: 1rem; }
+#challenge summary { color: #87ddff; cursor: pointer; }
+#challenge input { font: inherit; padding: .5rem; }
+#duel, #pass, .opponent { color: #76efc3; font-weight: 650; }
+#invalid { color: #ffd23f; }

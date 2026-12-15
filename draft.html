@@ -25,8 +25,10 @@
         <h2 id="roster-heading">Your roster</h2>
         <p id="status" role="status"></p>
       </div>
+      <p id="duel" role="status" hidden></p>
       <aside id="review" aria-live="polite" hidden>
         <strong id="headline"></strong>
+        <p id="pass"></p>
         <p id="reason"></p>
         <button id="retry" type="button"></button>
       </aside>
@@ -35,6 +37,16 @@
         <button type="button" id="undo">Undo last pick</button>
         <button type="button" id="restart">Start over</button>
       </div>
+      <details id="challenge">
+        <summary>Play against a friend</summary>
+        <p>Finish six picks and give a friend your three digits. Each rival pick appears after you lock yours. Both players can <a download href="duel.html">save the game offline</a>.</p>
+        <form class="controls">
+          <label>Rival code <input required inputmode="numeric" pattern="[0-9]{3}" maxlength="3" size="3" placeholder="123"></label>
+          <button>Race</button>
+          <button type="button" id="solo" hidden>Remove rival</button>
+        </form>
+        <p id="invalid" role="alert"></p>
+      </details>
     </section>
   </main>
   <script type="module" src="src/draft-ui.js"></script>

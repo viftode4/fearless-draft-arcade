@@ -1,5 +1,5 @@
 import { OPERATIVES, TYPES } from './logic.js';
-import { ROSTER, THREATS, TARGET, matchup, replayDraft, turningPoint } from './draft-puzzle.js';
+import { ROSTER, THREATS, TARGET, draftCode, readDraft, matchup, replayDraft, turningPoint } from './draft-puzzle.js';
 
 const schedule = document.querySelector('#schedule');
 const roster = document.querySelector('#roster');
@@ -9,6 +9,37 @@ const restart = document.querySelector('#restart');
 const review = document.querySelector('#review');
 const retry = document.querySelector('#retry');
 const picks = [];
+let rival = null;
+const duel = document.querySelector('#duel');
+const solo = document.querySelector('#solo');
+const codeInput = document.querySelector('#challenge input');
+const invalid = document.querySelector('#invalid');
+
+function setRival(line) {
+  rival = line;
+  invalid.textContent = '';
+  solo.hidden = !line;
+  document.querySelector('#challenge').open = false;
+  picks.length = 0;
+  render();
+  roster.querySelector('button').focus();
+}
+
+document.querySelector('#challenge form').addEventListener('submit', event => {
+  event.preventDefault();
+  let line;
+  try {
+    line = readDraft(codeInput.value);
+  } catch {
+    invalid.textContent = 'Enter a code from 100 to 819.';
+    return;
+  }
+  setRival(line);
+});
+solo.onclick = () => {
+  codeInput.value = '';
+  setRival(null);
+};
 const signed = points => (points >= 0 ? '+' : '−') + Math.abs(points);
 const format = new Intl.NumberFormat('en-US');
 const typeName = id => TYPES[id].name;
@@ -32,11 +63,21 @@ function render() {
     : score + ' · Round ' + (run.round + 1) + ' of ' + THREATS.length;
   undo.disabled = restart.disabled = picks.length === 0;
 
+  duel.hidden = !rival;
+  if (rival) {
+    const opponent = replayDraft(rival.slice(0, picks.length));
+    const gap = run.score - opponent.score;
+    const outcome = gap === 0 ? 'Tied' : (gap > 0 ? 'Ahead by ' : 'Behind by ') + Math.abs(gap);
+    duel.textContent = 'Rival ' + draftCode(rival) + ' · ' + format.format(opponent.score) +
+      ' pts · ' + (completed ? 'Final · ' : '') + outcome;
+  }
+
   const miss = completed && turningPoint(picks);
   review.hidden = !completed;
   retry.hidden = !miss;
   roster.hidden = completed;
   if (completed) {
+    document.querySelector('#pass').textContent = 'Your code · ' + draftCode(picks) + ' — Can a friend beat it?';
     document.querySelector('#headline').textContent = miss
       ? 'Best possible after ' + OPERATIVES[picks[miss.index]].name + ' in round ' + (miss.index + 1) +
         ' · ' + format.format(miss.ceiling)
@@ -71,6 +112,7 @@ function render() {
       if (miss && index === miss.index) row.className = 'miss';
       appendText(row, 'span', OPERATIVES[result.pick].name + ' · ' + signedPoints, 'result');
     }
+    if (result && rival) appendText(row, 'span', 'vs ' + OPERATIVES[rival[index]].name, 'opponent');
     schedule.append(row);
   });
 
